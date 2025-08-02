@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>  
+  <title>My Second Web Page</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+  <style>
+    table, th, td {
+      border: 1px solid #444;
+      border-collapse: collapse;
+      padding: 8px;
+      text-align: center;
+    }
+    table {
+      margin-top: 20px;
+      width: 100%;
+    }
+  </style>
+
+  <script>
+    $(document).ready(function () {
+      $("#btn").click(function () {
+        $.getJSON("data.json", function (data) {
+          let table = $("<table></table>");
+
+          // Create thead
+          let thead = $("<thead><tr id='showheading'></tr></thead>");
+          thead.find("tr").append(`<th>${data.heading}</th>`)
+            .append(`<th>${data.head1}</th>`)
+            .append(`<th>${data.head2}</th>`)
+            .append(`<th>${data.head3}</th>`)
+            .append(`<th>${data.head4}</th>`);
+
+          // Create tbody
+          let tbody = $("<tbody></tbody>");
+          let trCalories = $("<tr id='showcalories'></tr>");
+          trCalories.append(`<td>${data.subheadcal}</td>`)
+            .append(`<td>${data.cal1}</td>`)
+            .append(`<td>${data.cal2}</td>`)
+            .append(`<td>${data.cal3}</td>`)
+            .append(`<td>${data.cal4}</td>`);
+
+          let trFat = $("<tr id='showfat'></tr>");
+          trFat.append(`<td>${data.subheadfat}</td>`)
+            .append(`<td>${data.fat1}</td>`)
+            .append(`<td>${data.fat2}</td>`)
+            .append(`<td>${data.fat3}</td>`)
+            .append(`<td>${data.fat4}</td>`);
+
+          tbody.append(trCalories).append(trFat);
+
+          // Create tfoot
+          let tfoot = $("<tfoot><tr id='showven'></tr></tfoot>");
+          tfoot.find("tr").append(`<td>${data.subheadven}</td>`)
+            .append(`<td>${data.ven1}</td>`)
+            .append(`<td>${data.ven2}</td>`)
+            .append(`<td>${data.ven3}</td>`)
+            .append(`<td>${data.ven4}</td>`);
+
+          // Clear existing table and inject new one
+          $("main table").remove(); 
+          table.append(thead).append(tbody).append(tfoot);
+          $("main").append(table);
+        });
+      });
+    });
+  </script>
+</head> 	
+<body>
+
+<div id="container">
+  <header>My Web Site Brand</header>
+
+  <nav>
+    <ul>
+      <li><a href="js-demo2.html">Home</a></li>
+      <li><a href="js-demo2b.html">About</a></li>
+      <li><a href="js-demo2d.html">Gallery</a></li>
+      <li><a href="js-demo2c.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>My Second Heading</h1>
+    <p>My Second paragraph.</p>
+
+    <!-- Table will be inserted here -->
+    <input type="button" id="btn" value="Load Data" />
+  </main>
+
+  <footer>&copy; Copyright 2020</footer>
+</div>
+
+</body>
+</html>
